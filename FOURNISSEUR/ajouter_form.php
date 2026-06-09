@@ -1,0 +1,87 @@
+<?php require("../auth/session_check.php"); ?>
+<?php require("../header.php"); ?>
+<title>Ajouter Fournisseur</title>
+
+<?php require("../navbar.php"); ?>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h5><i class="bi bi-truck me-2"></i>Fournisseurs</h5>
+        <div class="user-info">
+            <div class="avatar"><?php echo strtoupper(substr($_SESSION['prenom'], 0, 1)); ?></div>
+            <div>
+                <div style="font-weight:600; font-size:0.9rem"><?php echo $_SESSION['prenom'].' '.$_SESSION['nom']; ?></div>
+                <div style="font-size:0.75rem; color:#888"><?php echo $_SESSION['role']; ?></div>
+            </div>
+            <a href="../logout.php" class="btn btn-sm btn-outline-danger ms-2">
+                <i class="bi bi-box-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="page-card col-md-7 mx-auto">
+        <div class="page-card-header">
+            <h4><i class="bi bi-plus-circle me-2"></i>Ajouter un fournisseur</h4>
+            <a href="fournisseur_list.php" class="btn btn-sm btn-light"><i class="bi bi-arrow-left"></i> Retour</a>
+        </div>
+        <div class="page-card-body">
+            <form method="post" action="fournisseur_add.php">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nom</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-building"></i></span>
+                            <input type="text" name="nom" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Responsable</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" name="responsable" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Adresse</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                            <input type="text" name="adresse" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ville</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-building"></i></span>
+                            <input type="text" name="ville" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Téléphone</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                            <input type="text" name="telephone" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input type="email" name="email" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="fournisseur_list.php" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+                    <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Enregistrer</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

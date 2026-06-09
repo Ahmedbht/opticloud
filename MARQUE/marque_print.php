@@ -1,0 +1,67 @@
+<?php require("../auth/session_check.php"); ?>
+<?php
+header('Content-Type: text/html; charset=utf-8');
+
+require("../fpdf/fpdf.php");
+require("../connexion.php");
+
+mysqli_set_charset($con,"utf8");
+
+$r = "SELECT * FROM marque ORDER BY idmarque";
+$res = mysqli_query($con,$r);
+$nombre = mysqli_num_rows($res);
+
+class PDF extends FPDF
+{
+    function Footer()
+    {
+        $this->SetY(-15);
+        $this->SetFont('Arial','I',9);
+        $this->Cell(0,10,'Page '.$this->PageNo().'/{nb}',0,0,'C');
+    }
+}
+
+$pdf = new PDF('L','mm','A4');
+$pdf->AliasNbPages();
+$pdf->AddPage();
+
+$pdf->SetFont('Arial','B',16);
+$pdf->Cell(0,10,utf8_decode('Liste des marques'),0,1,'C');
+
+$pdf->Ln(3);
+
+$pdf->SetFont('Arial','',10);
+$pdf->Cell(0,8,'Date : '.date("d/m/Y"),0,1,'R');
+
+$pdf->Ln(5);
+
+$pdf->SetFont('Arial','B',12);
+$pdf->SetFillColor(52,152,219);
+$pdf->SetTextColor(255,255,255);
+
+$pdf->Cell(30,10,'ID',1,0,'C',true);
+$pdf->Cell(80,10,'Nom',1,0,'C',true);
+$pdf->Cell(70,10,'Pays',1,0,'C',true);
+$pdf->Cell(100,10,'Description',1,1,'C',true);
+
+$pdf->SetFont('Arial','',11);
+$pdf->SetTextColor(0,0,0);
+
+while($data=mysqli_fetch_assoc($res))
+{
+    $pdf->Cell(30,8,$data['idmarque'],1,0,'C');
+    $pdf->Cell(80,8,utf8_decode($data['nom']),1,0,'L');
+    $pdf->Cell(70,8,utf8_decode($data['pays']),1,0,'L');
+    $pdf->Cell(100,8,utf8_decode($data['description']),1,1,'L');
+}
+
+$pdf->Ln(5);
+
+$pdf->SetFont('Arial','B',11);
+$pdf->Cell(0,8,'Nombre total de marques : '.$nombre,0,1,'L');
+
+mysqli_close($con);
+
+$pdf->Output('I','liste_marques.pdf');
+exit;
+?>
